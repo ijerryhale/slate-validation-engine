@@ -1,0 +1,21 @@
+{
+  "status" : "pass",
+  "alertTitle" : "Readiness: Pass",
+  "schemaVersion" : "1",
+  "summary" : {
+    "blockers" : 0,
+    "total" : 0,
+    "warnings" : 0
+  },
+  "nextFinding" : null,
+  "findings" : [
+
+  ],
+  "operatorText" : "Readiness: Pass",
+  "validationResultPayload" : {
+    "findings" : [
+
+    ],
+    "schemaVersion" : "1"
+  }
+}

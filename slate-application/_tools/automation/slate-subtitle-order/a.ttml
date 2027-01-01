@@ -1,0 +1,13 @@
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:s="http://www.w3.org/ns/ttml#styling">
+  <head>
+    <layout>
+      <region xml:id="shared" s:origin="20% 20%" s:extent="60% 60%"/>
+    </layout>
+  </head>
+  <body s:backgroundColor="red">
+    <div region="shared">
+      <p begin="0s" end="2s">A</p>
+      <p begin="4s" end="8s">A returns</p>
+    </div>
+  </body>
+</tt>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml"
+    xmlns:ttp="http://www.w3.org/ns/ttml#parameter"
+    xmlns:tts="http://www.w3.org/ns/ttml#styling"
+    xmlns:ttm="http://www.w3.org/ns/ttml#metadata"
+    xml:lang="en-US"
+    ttp:timeBase="media"
+    ttp:profile="http://www.w3.org/ns/ttml/profile/ttml2-presentation">
+  <head>
+    <metadata>
+      <ttm:title>Susie, the Little Blue Coupe — Fictional Sample Subtitles</ttm:title>
+    </metadata>
+    <styling>
+      <style xml:id="dialogue" tts:fontFamily="sansSerif" tts:fontSize="0.78c"
+             tts:lineHeight="115%" tts:color="white" tts:textAlign="center"/>
+      <style xml:id="panel" tts:showBackground="whenActive" tts:displayAlign="center"
+             tts:padding="0% 2%"/>
+      <style xml:id="narration" style="panel" tts:backgroundColor="#28384BD1"/>
+      <style xml:id="susie" style="panel" tts:backgroundColor="#153D5AD6"/>
+      <style xml:id="shopper" style="panel" tts:backgroundColor="#533518D6"/>
+      <style xml:id="salesman" style="panel" tts:backgroundColor="#28514CD6"/>
+    </styling>
+    <layout>
+      <region xml:id="narration-low" style="narration" tts:origin="12% 88%" tts:extent="76% 9%"/>
+      <region xml:id="susie-high" style="susie" tts:origin="45% 5%" tts:extent="51% 9%"/>
+      <region xml:id="susie-finale" style="susie" tts:origin="55% 4%" tts:extent="41% 9%"/>
+      <region xml:id="shopper-window-right" style="shopper" tts:origin="40% 14%" tts:extent="56% 9%"/>
+      <region xml:id="shopper-window-left" style="shopper" tts:origin="4% 14%" tts:extent="56% 9%"/>
+      <region xml:id="shopper-greeting" style="shopper" tts:origin="6% 4%" tts:extent="34% 9%"/>
+      <region xml:id="shopper-indoors" style="shopper" tts:origin="54% 3%" tts:extent="42% 14%"/>
+      <region xml:id="salesman-indoors" style="salesman" tts:origin="44% 3%" tts:extent="52% 14%"/>
+    </layout>
+  </head>
+  <body>
+    <div style="dialogue">
+      <p xml:id="cue01" region="narration-low" begin="00:00:33.700" end="00:00:37.100">Susie had the best view on the block.</p>
+      <p xml:id="cue02" region="narration-low" begin="00:00:38.200" end="00:00:41.500">All she wanted was a view from the road.</p>
+      <p xml:id="cue03" region="susie-high" begin="00:00:42.000" end="00:00:45.100">Maybe today, she thought.</p>
+      <!-- The shopper and his caption cross the window from right to left. -->
+      <p xml:id="cue04" region="shopper-window-right" begin="00:00:46.200" end="00:00:47.600">Now where did I see that ad?</p>
+      <p xml:id="cue04-left" region="shopper-window-left" begin="00:00:47.600" end="00:00:49.100">Now where did I see that ad?</p>
+      <p xml:id="cue05" region="shopper-window-left" begin="00:00:50.200" end="00:00:53.100">A blue coupe. Just my size.</p>
+      <p xml:id="cue06" region="shopper-greeting" begin="00:00:53.800" end="00:00:57.000">Well, hello there.</p>
+      <p xml:id="cue07" region="narration-low" begin="00:00:57.600" end="00:01:00.600">I think she's waiting for someone.</p>
+      <!-- The voices stay on the showroom side when the picture cuts to Susie. -->
+      <p xml:id="cue08" region="salesman-indoors" begin="00:01:02.200" end="00:01:05.000">Morning! Can I show you<br/>the little blue one?</p>
+      <p xml:id="cue09" region="shopper-indoors" begin="00:01:05.300" end="00:01:08.400">I only came to look.<br/>Mind if I step inside?</p>
+      <p xml:id="cue10" region="salesman-indoors" begin="00:01:09.200" end="00:01:12.200">Go ahead.<br/>She's right by the window.</p>
+      <p xml:id="cue11" region="susie-finale" begin="00:01:12.800" end="00:01:14.900">Maybe today after all.</p>
+    </div>
+  </body>
+</tt>

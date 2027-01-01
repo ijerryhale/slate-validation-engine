@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "validationPublicFixtures.v1",
+  "fixtureSet": "slate-validation-engine-public-fixtures.v1",
+  "purpose": "Public fixture set for CLI, report-schema, app adapter smoke tests, and subtitle sidecar examples.",
+  "root": "fixtures",
+  "sizeBudget": {
+    "maxBytes": 31457280,
+    "currentBytes": 6405976,
+    "policy": "Keep the public fixture set below 30 MB. The source-chapters-crop pair supplies the only movie for the manual, app smoke tests, and subtitle timing coverage."
+  },
+  "exampleManifest": "examples/examples.json",
+  "goldenRoot": "golden",
+  "goldenPolicy": "Golden stdout files normalize the absolute checkout path to <repo>.",
+  "excluded": [
+    "private movie files",
+    "sound files",
+    "pane dumps",
+    "private absolute paths",
+    "private production media"
+  ],
+  "fixtures": [
+    {
+      "id": "xml-source-basic",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/source-basic.itmsp/metadata.xml",
+      "commands": [
+        "report",
+        "analyze",
+        "readiness"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Minimal XML package fixture. The referenced movie is intentionally omitted from the public set."
+    },
+    {
+      "id": "json-source-basic",
+      "kind": "packageJSON",
+      "classification": "valid",
+      "path": "media_json/valid/source-basic.json",
+      "commands": [
+        "report",
+        "analyze",
+        "readiness"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Minimal JSON package fixture. The referenced movie is intentionally omitted from the public set."
+    },
+    {
+      "id": "xml-chapter-basic",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/chapter-basic.itmsp/metadata.xml",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Chapter XML fixture with tiny generated chapter images."
+    },
+    {
+      "id": "xml-source-chapters-crop",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/source-chapters-crop.itmsp/metadata.xml",
+      "commands": [
+        "app-adapter"
+      ],
+      "expected": {
+        "moviePath": "media_mov/valid/source-chapters-crop.mov",
+        "chapterImages": 4,
+        "frameRate": "29.970"
+      },
+      "notes": "Slate manual sample and player fixture with a movie, English TTML, and four chapter stills with crop values."
+    },
+    {
+      "id": "json-chapter-basic",
+      "kind": "packageJSON",
+      "classification": "valid",
+      "path": "media_json/valid/chapter-basic.json",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Chapter JSON fixture with tiny generated chapter images."
+    },
+    {
+      "id": "xml-asset-role-text",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/asset-role-text.itmsp/metadata.xml",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Text-role fixture with tiny subtitle and caption sidecars."
+    },
+    {
+      "id": "xml-source-missing-path",
+      "kind": "appleManifestXML",
+      "classification": "invalid",
+      "path": "media_pkg/invalid/source-missing-path.itmsp/metadata.xml",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Invalid XML fixture with no declared source path."
+    },
+    {
+      "id": "json-source-missing-path",
+      "kind": "packageJSON",
+      "classification": "invalid",
+      "path": "media_json/invalid/source-missing-path.json",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Invalid JSON fixture with no declared source path."
+    },
+    {
+      "id": "xml-source-nonlocal-url",
+      "kind": "appleManifestXML",
+      "classification": "invalid",
+      "path": "media_pkg/invalid/source-nonlocal-url.itmsp/metadata.xml",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Invalid XML fixture with a URL-like source path."
+    },
+    {
+      "id": "json-source-nonlocal-url",
+      "kind": "packageJSON",
+      "classification": "invalid",
+      "path": "media_json/invalid/source-nonlocal-url.json",
+      "commands": [
+        "report"
+      ],
+      "expected": {
+        "exitCode": 2,
+        "status": "blocker",
+        "blockers": 1,
+        "warnings": 0,
+        "total": 1
+      },
+      "notes": "Invalid JSON fixture with a URL-like source path."
+    },
+    {
+      "id": "movie",
+      "kind": "observedMovieState",
+      "path": "observed/movie.json",
+      "commands": [
+        "analyze",
+        "readiness",
+        "report"
+      ]
+    },
+    {
+      "id": "movie-issues",
+      "kind": "observedMovieState",
+      "path": "observed/movie-issues.json",
+      "commands": [
+        "analyze",
+        "readiness",
+        "report"
+      ]
+    }
+  ],
+  "applicationFixtures": [
+    {
+      "id": "app-chapter-readiness-errors",
+      "kind": "appleManifestXML",
+      "classification": "invalid",
+      "path": "media_pkg/invalid/chapter-readiness-errors.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_mov/valid/source-chapters-crop.mov"
+      ],
+      "expectedDebugFindings": [
+        "chapters.declared_chapter_time_exceeds_current_movie_duration",
+        "chapters.localized_chapter_titles_are_missing",
+        "package.declared_chapter_image_is_missing_on_disk"
+      ],
+      "purpose": "Full Debug readiness rail probe for declared chapter time, image, and localized-title findings. Release preview also checks chapter timing and image paths."
+    },
+    {
+      "id": "app-asset-role-mixed",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/asset-role-mixed.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_sub/valid/itt/dialogue-basic.itt",
+        "media_img/valid/poster_probe_b.png"
+      ],
+      "purpose": "Mixed video, audio, subtitle, and image role cues."
+    },
+    {
+      "id": "app-reconcile-mixed-role",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/reconcile-mixed-role.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_mov/valid/source-chapters-crop.mov",
+        "media_sub/valid/srt/dialogue-basic.srt"
+      ],
+      "purpose": "Declared media roles that conflict with the referenced media."
+    },
+    {
+      "id": "app-reconcile-text-coverage",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/reconcile-text-coverage.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_mov/valid/source-chapters-crop.mov",
+        "media_sub/valid/srt/dialogue-basic.srt"
+      ],
+      "purpose": "Declared subtitle coverage when the movie exposes no observed text counterpart."
+    },
+    {
+      "id": "app-ui-large",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/ui-large.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_img/valid/chapter_probe_a.png",
+        "media_img/valid/chapter_probe_b.png",
+        "media_img/valid/chapter_probe_c.png",
+        "media_img/valid/chapter_probe_a1.png",
+        "media_img/valid/chapter_probe_b1.png",
+        "media_img/valid/chapter_probe_c1.png",
+        "media_img/valid/chapter_probe_d.png",
+        "media_img/valid/chapter_probe_d1.png",
+        "media_img/valid/poster_probe_a.png",
+        "media_img/valid/poster_probe_b.png",
+        "media_sub/valid/srt/dialogue-control.srt",
+        "media_sub/valid/scc/caption-basic.scc",
+        "media_sub/valid/itt/dialogue-regions.itt",
+        "media_sub/valid/itt/sidecar-derived.itt"
+      ],
+      "purpose": "Dense eight-locale package and inspector layout probe."
+    },
+    {
+      "id": "app-ui-small",
+      "kind": "appleManifestXML",
+      "classification": "valid",
+      "path": "media_pkg/valid/ui-small.itmsp/metadata.xml",
+      "supportFiles": [
+        "media_mov/valid/source-chapters-crop.mov",
+        "media_img/valid/chapter_probe_a.png",
+        "media_img/valid/chapter_probe_b.png",
+        "media_img/valid/chapter_probe_c.png",
+        "media_img/valid/chapter_probe_d.png",
+        "media_img/valid/poster_probe_a.png",
+        "media_img/valid/poster_probe_b.png",
+        "media_sub/valid/srt/dialogue-basic.srt",
+        "media_sub/valid/itt/dialogue-basic.itt"
+      ],
+      "purpose": "Daily-size, two-locale package and inspector layout probe."
+    }
+  ],
+  "supportFiles": [
+    "media_img/valid/chapter_probe_a.png",
+    "media_img/valid/chapter_probe_b.png",
+    "media_img/valid/chapter_probe_c.png",
+    "media_mov/valid/source-chapters-crop.mov",
+    "media_mov/valid/source-chapters-crop.ttml",
+    "media_pkg/valid/source-chapters-crop.itmsp/chapter_img/chapter-crop-01.png",
+    "media_pkg/valid/source-chapters-crop.itmsp/chapter_img/chapter-crop-02.png",
+    "media_pkg/valid/source-chapters-crop.itmsp/chapter_img/chapter-crop-03.png",
+    "media_pkg/valid/source-chapters-crop.itmsp/chapter_img/chapter-crop-04.png",
+    "media_sub/valid/itt/dialogue-basic.itt",
+    "media_sub/valid/itt/dialogue-regions.itt",
+    "media_sub/valid/itt/sidecar-derived.itt",
+    "media_sub/valid/scc/caption-basic.scc",
+    "media_sub/valid/srt/dialogue-basic.srt",
+    "media_sub/valid/ttml/dialogue-basic.ttml",
+    "media_sub/valid/ttml/dialogue-sdh.ttml",
+    "media_img/valid/chapter_probe_a1.png",
+    "media_img/valid/chapter_probe_b1.png",
+    "media_img/valid/chapter_probe_c1.png",
+    "media_img/valid/chapter_probe_d.png",
+    "media_img/valid/chapter_probe_d1.png",
+    "media_img/valid/poster_probe_a.png",
+    "media_img/valid/poster_probe_b.png",
+    "media_sub/valid/srt/dialogue-control.srt"
+  ],
+  "subtitleCorpus": {
+    "referenceMovie": {
+      "path": "media_mov/valid/source-chapters-crop.mov",
+      "durationTimecode": "01:15:03",
+      "timecodeFormat": "MM:SS:FF",
+      "frameRate": "29.970"
+    },
+    "validTimingContract": {
+      "clockTimeCueEnd": "00:01:15.176",
+      "sccFinalCueStart": "00:01:14:00",
+      "sccDropFrameCueStart": "00:01:14;00",
+      "description": "Full-duration fixtures reach the end of the reference movie. The DFXP nested-timing case ends at 13 seconds. Invalid fixtures remain malformed or outside the timeline."
+    },
+    "fixtures": [
+      {
+        "id": "invalid-itt-late-start",
+        "path": "media_sub/invalid/itt/late-start.itt",
+        "format": "itt",
+        "classification": "invalid",
+        "scenario": "late-start",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "invalid-itt-malformed-xml",
+        "path": "media_sub/invalid/itt/malformed-xml.itt",
+        "format": "itt",
+        "classification": "invalid",
+        "scenario": "malformed-xml",
+        "expected": "malformedInput"
+      },
+      {
+        "id": "invalid-itt-over-duration",
+        "path": "media_sub/invalid/itt/over-duration.itt",
+        "format": "itt",
+        "classification": "invalid",
+        "scenario": "over-duration",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "invalid-scc-late-start",
+        "path": "media_sub/invalid/scc/late-start.scc",
+        "format": "scc",
+        "classification": "invalid",
+        "scenario": "late-start",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "invalid-scc-malformed-payload",
+        "path": "media_sub/invalid/scc/malformed-payload.scc",
+        "format": "scc",
+        "classification": "invalid",
+        "scenario": "malformed-payload",
+        "expected": "malformedInput"
+      },
+      {
+        "id": "invalid-scc-malformed-records",
+        "path": "media_sub/invalid/scc/malformed-records.scc",
+        "format": "scc",
+        "classification": "invalid",
+        "scenario": "malformed-records",
+        "expected": "malformedInput"
+      },
+      {
+        "id": "invalid-scc-over-duration",
+        "path": "media_sub/invalid/scc/over-duration.scc",
+        "format": "scc",
+        "classification": "invalid",
+        "scenario": "over-duration",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "invalid-srt-late-start",
+        "path": "media_sub/invalid/srt/late-start.srt",
+        "format": "srt",
+        "classification": "invalid",
+        "scenario": "late-start",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "invalid-srt-malformed-partial",
+        "path": "media_sub/invalid/srt/malformed-partial.srt",
+        "format": "srt",
+        "classification": "invalid",
+        "scenario": "malformed-partial",
+        "expected": "malformedInput"
+      },
+      {
+        "id": "invalid-srt-over-duration",
+        "path": "media_sub/invalid/srt/over-duration.srt",
+        "format": "srt",
+        "classification": "invalid",
+        "scenario": "over-duration",
+        "expected": "outsideReferenceMovieTimeline"
+      },
+      {
+        "id": "valid-itt-dialogue-basic-static",
+        "path": "media_sub/valid/itt/dialogue-basic-static.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "dialogue-basic-static",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-dialogue-basic",
+        "path": "media_sub/valid/itt/dialogue-basic.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "dialogue-basic",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-dialogue-regions-static",
+        "path": "media_sub/valid/itt/dialogue-regions-static.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "dialogue-regions-static",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-dialogue-regions",
+        "path": "media_sub/valid/itt/dialogue-regions.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "dialogue-regions",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-region-layout",
+        "path": "media_sub/valid/itt/region-layout.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "region-layout",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-sidecar-derived-static",
+        "path": "media_sub/valid/itt/sidecar-derived-static.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "sidecar-derived-static",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-itt-sidecar-derived",
+        "path": "media_sub/valid/itt/sidecar-derived.itt",
+        "format": "itt",
+        "classification": "valid",
+        "scenario": "sidecar-derived",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-scc-caption-basic",
+        "path": "media_sub/valid/scc/caption-basic.scc",
+        "format": "scc",
+        "classification": "valid",
+        "scenario": "caption-basic",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-scc-caption-control",
+        "path": "media_sub/valid/scc/caption-control.scc",
+        "format": "scc",
+        "classification": "valid",
+        "scenario": "caption-control",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-scc-multichannel-state-sequence",
+        "path": "media_sub/valid/scc/multichannel-state-sequence.scc",
+        "format": "scc",
+        "classification": "valid",
+        "scenario": "multichannel-state-sequence",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-scc-packet-decoder",
+        "path": "media_sub/valid/scc/packet-decoder.scc",
+        "format": "scc",
+        "classification": "valid",
+        "scenario": "packet-decoder",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-dialogue-basic",
+        "path": "media_sub/valid/srt/dialogue-basic.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "dialogue-basic",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-dialogue-control",
+        "path": "media_sub/valid/srt/dialogue-control.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "dialogue-control",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-entities-and-literal-angles",
+        "path": "media_sub/valid/srt/entities-and-literal-angles.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "entities-and-literal-angles",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-identity-a-same-name",
+        "path": "media_sub/valid/srt/identity-a/same-name.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "same-name",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-identity-b-same-name",
+        "path": "media_sub/valid/srt/identity-b/same-name.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "same-name",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-srt-inline-formatting",
+        "path": "media_sub/valid/srt/inline-formatting.srt",
+        "format": "srt",
+        "classification": "valid",
+        "scenario": "inline-formatting",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-colors-wrapped-spans",
+        "path": "media_sub/valid/ttml/colors-wrapped-spans.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "colors-wrapped-spans",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-dialogue-basic",
+        "path": "media_sub/valid/ttml/dialogue-basic.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "dialogue-basic",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-dialogue-sdh",
+        "path": "media_sub/valid/ttml/dialogue-sdh.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "dialogue-sdh",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-region-background-lifetime",
+        "path": "media_sub/valid/ttml/region-background-lifetime.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "region-background-lifetime",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-region-inheritance",
+        "path": "media_sub/valid/ttml/region-inheritance.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "region-inheritance",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-regions-multizone",
+        "path": "media_sub/valid/ttml/regions-multizone.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "regions-multizone",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-regions-playback",
+        "path": "media_sub/valid/ttml/regions-playback.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "regions-playback",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-regions-sparse",
+        "path": "media_sub/valid/ttml/regions-sparse.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "regions-sparse",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-style-cascade-nested-runs",
+        "path": "media_sub/valid/ttml/style-cascade-nested-runs.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "style-cascade-nested-runs",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-dfxp-subtitle-nested",
+        "path": "media_sub/valid/ttml/subtitle-nested.dfxp",
+        "format": "dfxp",
+        "classification": "valid",
+        "scenario": "nested-timing-offsets",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-timed-spans-playback",
+        "path": "media_sub/valid/ttml/timed-spans-playback.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "timed-spans-playback",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-writing-modes-overflow",
+        "path": "media_sub/valid/ttml/writing-modes-overflow.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "writing-modes-overflow",
+        "expected": "parseableWithinReferenceMovie"
+      },
+      {
+        "id": "valid-ttml-writing-modes-playback",
+        "path": "media_sub/valid/ttml/writing-modes-playback.ttml",
+        "format": "ttml",
+        "classification": "valid",
+        "scenario": "writing-modes-playback",
+        "expected": "parseableWithinReferenceMovie"
+      }
+    ],
+    "auxiliaryFiles": [
+      {
+        "path": "media_sub/README.md",
+        "kind": "corpusDocumentation"
+      },
+      {
+        "path": "media_sub/valid/ttml/README.md",
+        "kind": "layoutInventoryDocumentation"
+      },
+      {
+        "path": "media_sub/valid/ttml/regions-duplicate-inventory.payload.json",
+        "kind": "layoutInventoryPayload"
+      },
+      {
+        "path": "media_sub/valid/ttml/regions-multizone.payload.json",
+        "kind": "layoutInventoryPayload"
+      },
+      {
+        "path": "media_sub/valid/ttml/regions-sparse.payload.json",
+        "kind": "layoutInventoryPayload"
+      }
+    ]
+  }
+}

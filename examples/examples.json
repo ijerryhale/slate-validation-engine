@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "validationExamples.v1",
+  "fixtureSet": "slate-validation-engine-public-fixtures.v1",
+  "root": ".",
+  "cli": "slate",
+  "examples": [
+    {
+      "id": "report-movie",
+      "fixtureId": "movie",
+      "command": [
+        "slate",
+        "report",
+        "--observed-state",
+        "fixtures/observed/movie.json"
+      ],
+      "expectedExitCode": 0,
+      "stdout": "fixtures/golden/report/movie.report.json",
+      "stderr": ""
+    },
+    {
+      "id": "analyze-movie-issues",
+      "fixtureId": "movie-issues",
+      "command": [
+        "slate",
+        "analyze",
+        "--observed-state",
+        "fixtures/observed/movie-issues.json"
+      ],
+      "expectedExitCode": 2,
+      "stdout": "fixtures/golden/analyze/movie-issues.analyze.json",
+      "stderr": ""
+    },
+    {
+      "id": "readiness-movie-issues",
+      "fixtureId": "movie-issues",
+      "command": [
+        "slate",
+        "readiness",
+        "--observed-state",
+        "fixtures/observed/movie-issues.json"
+      ],
+      "expectedExitCode": 2,
+      "stdout": "fixtures/golden/readiness/movie-issues.readiness.txt",
+      "stderr": ""
+    },
+    {
+      "id": "report-package-only",
+      "fixtureId": "json-source-basic",
+      "command": [
+        "slate",
+        "report",
+        "--package",
+        "fixtures/media_json/valid/source-basic.json"
+      ],
+      "expectedExitCode": 2,
+      "stdout": "fixtures/golden/report/package-only.report.json",
+      "stderr": ""
+    }
+  ],
+  "goldenReports": [
+    {
+      "id": "report-movie",
+      "fixtureId": "movie",
+      "command": [
+        "slate",
+        "report",
+        "--observed-state",
+        "fixtures/observed/movie.json"
+      ],
+      "expectedExitCode": 0,
+      "stdout": "fixtures/golden/report/movie.report.json",
+      "stderr": ""
+    },
+    {
+      "id": "report-package-only",
+      "fixtureId": "json-source-basic",
+      "command": [
+        "slate",
+        "report",
+        "--package",
+        "fixtures/media_json/valid/source-basic.json"
+      ],
+      "expectedExitCode": 2,
+      "stdout": "fixtures/golden/report/package-only.report.json",
+      "stderr": ""
+    }
+  ]
+}

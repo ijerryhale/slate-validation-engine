@@ -1,0 +1,1 @@
+<tt xmlns:s='http://www.w3.org/ns/ttml#styling'><head><layout><region xml:id='shared' s:origin='10% 20%' s:extent='80% 60%'/></layout></head><body><div region='shared'><p begin='0s' end='10s'>FIRST<span begin='4s' end='6s'> timed</span></p><p begin='0s' end='10s'>SECOND</p></div></body></tt>

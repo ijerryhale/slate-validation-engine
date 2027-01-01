@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://apple.com/itunes/importer" version="1.0"
+         identifier="source-chapters-crop-pkg" type="film" default_locale="en-US">
+    <provider>Slate User Manual</provider>
+    <locale name="en-US" display_name="English (US)" />
+
+    <metadata locale="en-US">
+        <title>Susie, the Little Blue Coupe</title>
+        <short_synopsis>A little blue coupe catches a shopper's eye at Miller Motors.</short_synopsis>
+        <long_synopsis>In this opening excerpt, Susie waits in a showroom window as a passerby stops to take a closer look.</long_synopsis>
+        <release_date>1952-06-06</release_date>
+        <cast>
+            <member first_name="Sterling" last_name="Holloway" character="Narrator" />
+        </cast>
+        <crew>
+            <member first_name="Clyde" last_name="Geronimi" credit="Director" />
+            <member first_name="Bill" last_name="Peet" credit="Original Story" />
+            <member first_name="Paul" last_name="Smith" credit="Music" />
+        </crew>
+    </metadata>
+
+    <platform_data>
+        <platform id="itunes" project_number="SUSIE-MANUAL-001" chapter_timecode_format="NDF">
+            <genre>Animation</genre>
+        </platform>
+    </platform_data>
+    <client_genres>
+        <genre>Animation</genre>
+        <genre>Short Film</genre>
+    </client_genres>
+
+    <chapters>
+        <chapter time="00:00:00:00" thumbnail_time="00:00:13:14"
+                 cropTop="12" cropLeft="16" cropRight="24" cropBtm="18">
+            <thumbnail_file>chapter_img/chapter-crop-01.png</thumbnail_file>
+            <localized_info locale="en-US" title="Opening Titles" />
+        </chapter>
+        <chapter time="00:00:32:00" thumbnail_time="00:00:35:00"
+                 cropTop="6" cropLeft="12" cropRight="20" cropBtm="18">
+            <thumbnail_file>chapter_img/chapter-crop-02.png</thumbnail_file>
+            <localized_info locale="en-US" title="Miller Motors" />
+        </chapter>
+        <chapter time="00:00:45:00" thumbnail_time="00:00:51:00"
+                 cropTop="22" cropLeft="10" cropRight="30" cropBtm="8">
+            <thumbnail_file>chapter_img/chapter-crop-03.png</thumbnail_file>
+            <localized_info locale="en-US" title="The Window Shopper" />
+        </chapter>
+        <chapter time="00:01:02:00" thumbnail_time="00:01:06:00"
+                 cropTop="16" cropLeft="6" cropRight="26" cropBtm="8">
+            <thumbnail_file>chapter_img/chapter-crop-04.png</thumbnail_file>
+            <localized_info locale="en-US" title="A Closer Look" />
+        </chapter>
+    </chapters>
+
+    <assets media_type="video" vendor_id="SUSIE-MANUAL-001">
+        <asset type="full" role="source" width="640" height="480" frame_rate="29.970">
+            <data_file role="source">
+                <file_name>../../../media_mov/valid/source-chapters-crop.mov</file_name>
+            </data_file>
+            <locale name="en-US" />
+        </asset>
+        <asset type="subtitle" media_type="text" role="subtitle">
+            <data_file role="subtitle">
+                <file_name>../../../media_mov/valid/source-chapters-crop.ttml</file_name>
+            </data_file>
+            <locale name="en-US" />
+        </asset>
+    </assets>
+
+    <assets media_type="image">
+        <asset type="poster" role="poster">
+            <data_file role="art">
+                <file_name>chapter_img/chapter-crop-01.png</file_name>
+            </data_file>
+            <locale name="en-US" />
+        </asset>
+    </assets>
+</package>

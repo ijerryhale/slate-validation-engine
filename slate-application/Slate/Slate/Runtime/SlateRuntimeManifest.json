@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "slateRuntimeManifest.v1",
+  "runtimeInstallDirectory": "Slate.app/Contents/MacOS",
+  "runtimes": [
+    {
+      "name": "SlateValidationRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "validationObservedState.v1",
+        "validationReport.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlateValidationRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlateValidationRuntime",
+        "packagePath": "Runtime/SlateValidationRuntime",
+        "committedToGit": true,
+        "sha256": "4bd073e8644a7daad70cfab2fb25242ccc4448a66f98334dc2c2ee485089f1d5",
+        "sizeBytes": 936592
+      }
+    },
+    {
+      "name": "SlatePackageRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "packageContext.v1",
+        "packageSnapshot.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlatePackageRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlatePackageRuntime",
+        "packagePath": "Runtime/SlatePackageRuntime",
+        "committedToGit": true,
+        "sha256": "e444a48ff7367d79920ef2a6d2d5373ae269fbe49feb89ff0db82fe12fc89ce1",
+        "sizeBytes": 545888
+      }
+    },
+    {
+      "name": "SlateTrackRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "trackSnapshot.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlateTrackRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlateTrackRuntime",
+        "packagePath": "Runtime/SlateTrackRuntime",
+        "committedToGit": true,
+        "sha256": "ca31f1c665938d8c70d30d65114b2915afeff3df942d2ffcf845f33d132787a7",
+        "sizeBytes": 1030960
+      }
+    },
+    {
+      "name": "SlateChapterRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "chapterSnapshot.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlateChapterRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlateChapterRuntime",
+        "packagePath": "Runtime/SlateChapterRuntime",
+        "committedToGit": true,
+        "sha256": "490ac551aabc56187eaf715b0c5a5f4bad68594f47bfc353401befe6e3d808f0",
+        "sizeBytes": 1166864
+      }
+    },
+    {
+      "name": "SlateReviewRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "reviewSnapshot.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlateReviewRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlateReviewRuntime",
+        "packagePath": "Runtime/SlateReviewRuntime",
+        "committedToGit": true,
+        "sha256": "d6aaf1eaf91c89ca1369f8525e521d3c753e35ccc74c599de95e44780b758e47",
+        "sizeBytes": 391344
+      }
+    },
+    {
+      "name": "SlateTimelineRuntime",
+      "kind": "tool",
+      "status": "available",
+      "version": "0.1.0-public-preview",
+      "configuration": "Release",
+      "platform": "macOS",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "contracts": [
+        "timelineSnapshot.v1"
+      ],
+      "required": false,
+      "artifact": {
+        "delivery": "bundled-tool",
+        "buildProductPath": "build/Release/Slate.app/Contents/MacOS/SlateTimelineRuntime",
+        "installPath": "Slate.app/Contents/MacOS/SlateTimelineRuntime",
+        "packagePath": "Runtime/SlateTimelineRuntime",
+        "committedToGit": true,
+        "sha256": "3147b286167caa816a6468db70a258c245e1cb0da1e14e48d9fbadcdb908b98d",
+        "sizeBytes": 391632
+      }
+    }
+  ],
+  "policy": {
+    "requiresConsensusBeforePush": true,
+    "privateInternalsAllowed": false,
+    "runtimeBinariesCommittedToSourceHistory": true
+  }
+}
