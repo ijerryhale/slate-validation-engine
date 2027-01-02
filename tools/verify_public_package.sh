@@ -27,6 +27,7 @@ VERIFY_HOME="$TMP_DIR/home"
 
 cat >"$EXPECTED_ROOT" <<'EOF'
 .gitattributes
+.github/workflows/release-macos.yml
 .gitignore
 LICENSE.md
 README.md

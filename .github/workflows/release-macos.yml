@@ -1,0 +1,127 @@
+name: Build and notarize Slate
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out Slate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Archive Slate in Release configuration
+        run: |
+          archive_path="$RUNNER_TEMP/Slate.xcarchive"
+          xcodebuild -project slate-application/Slate.xcodeproj -scheme Slate -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/SlateDerivedData" \
+            -archivePath "$archive_path" CODE_SIGNING_ALLOWED=NO archive
+
+          # Slate's archive install path includes the runner's home directory.
+          product_path="$(plutil -extract ApplicationProperties.ApplicationPath raw -o - "$archive_path/Info.plist")"
+          app_path="$archive_path/Products/$product_path"
+          test -x "$app_path/Contents/MacOS/Slate"
+          printf 'SLATE_APP=%s\n' "$app_path" >> "$GITHUB_ENV"
+
+      - name: Sign the bundled runtimes and Slate.app
+        env:
+          DEVELOPER_ID_P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          DEVELOPER_ID_IDENTITY: ${{ secrets.DEVELOPER_ID_IDENTITY }}
+        run: |
+          : "${DEVELOPER_ID_P12:?Missing DEVELOPER_ID_P12 secret}"
+          : "${DEVELOPER_ID_P12_PASSWORD:?Missing DEVELOPER_ID_P12_PASSWORD secret}"
+          case "$DEVELOPER_ID_IDENTITY" in
+            'Developer ID Application: '*) ;;
+            *) echo '::error::DEVELOPER_ID_IDENTITY must be the full Developer ID Application name.'; exit 1 ;;
+          esac
+
+          umask 077
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/slate-signing.XXXXXX")"
+          keychain="$signing_dir/signing.keychain-db"
+          cleanup() {
+            security delete-keychain "$keychain" 2>/dev/null || true
+            rm -rf "$signing_dir"
+          }
+          trap cleanup EXIT
+
+          keychain_password="$(openssl rand -hex 32)"
+          printf '%s' "$DEVELOPER_ID_P12" | base64 --decode > "$signing_dir/identity.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$signing_dir/identity.p12" -k "$keychain" \
+            -P "$DEVELOPER_ID_P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s \
+            -k "$keychain_password" "$keychain" >/dev/null
+
+          if ! security find-identity -v -p codesigning "$keychain" | grep -F -- "\"$DEVELOPER_ID_IDENTITY\"" >/dev/null; then
+            echo '::error::The imported P12 has no valid signing identity matching DEVELOPER_ID_IDENTITY.'
+            exit 1
+          fi
+
+          sign_options=(--force --sign "$DEVELOPER_ID_IDENTITY" --keychain "$keychain" --options runtime --timestamp)
+          for runtime in "$SLATE_APP"/Contents/MacOS/Slate*Runtime; do
+            test -x "$runtime"
+            codesign "${sign_options[@]}" "$runtime"
+          done
+          codesign "${sign_options[@]}" "$SLATE_APP"
+          codesign --verify --deep --strict --verbose=2 "$SLATE_APP"
+
+      - name: Notarize, staple and package Slate
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          : "${ASC_KEY_P8:?Missing ASC_KEY_P8 secret}"
+          : "${ASC_KEY_ID:?Missing ASC_KEY_ID secret}"
+          : "${ASC_ISSUER_ID:?Missing ASC_ISSUER_ID secret}"
+
+          umask 077
+          notarization_dir="$(mktemp -d "$RUNNER_TEMP/slate-notarization.XXXXXX")"
+          trap 'rm -rf "$notarization_dir"' EXIT
+          key_file="$notarization_dir/AuthKey.p8"
+          submit_zip="$notarization_dir/Slate.zip"
+          result="$notarization_dir/submission.json"
+          printf '%s' "$ASC_KEY_P8" | base64 --decode > "$key_file"
+          auth=(--key "$key_file" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID")
+
+          ditto -c -k --keepParent "$SLATE_APP" "$submit_zip"
+          submit_exit=0
+          xcrun notarytool submit "$submit_zip" "${auth[@]}" \
+            --wait --timeout 40m --output-format json > "$result" || submit_exit=$?
+          cat "$result"
+          status="$(plutil -extract status raw -o - "$result" 2>/dev/null)" || status=''
+          if [[ "$submit_exit" -ne 0 || "$status" != Accepted ]]; then
+            submission_id="$(plutil -extract id raw -o - "$result" 2>/dev/null)" || submission_id=''
+            if [[ -n "$submission_id" ]]; then
+              xcrun notarytool log "$submission_id" "${auth[@]}" || true
+            fi
+            echo "::error::Apple notarization did not reach Accepted (status: ${status:-unavailable})."
+            exit 1
+          fi
+
+          xcrun stapler staple "$SLATE_APP"
+          xcrun stapler validate "$SLATE_APP"
+          codesign --verify --deep --strict --verbose=2 "$SLATE_APP"
+          # Rebuild the ZIP with the stapled app for distribution.
+          ditto -c -k --keepParent "$SLATE_APP" "$RUNNER_TEMP/Slate-notarized-$GITHUB_RUN_ATTEMPT.zip"
+
+      - name: Upload the notarized Slate ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/Slate-notarized-${{ github.run_attempt }}.zip
+          archive: false
+          if-no-files-found: error
