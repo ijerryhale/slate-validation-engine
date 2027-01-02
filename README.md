@@ -15,6 +15,16 @@ views to inspect the details at the current frame.
 
 ![Slate.app Track View with the Open button at the top right, a TTML subtitle, embedded timecode, the track inspector, and readiness findings](docs/images/slate-track-view.png)
 
+## Download Slate for macOS
+
+The public preview runs on macOS 26 or later on Apple Silicon and Intel Macs.
+[Download Slate 1.0 for macOS](https://github.com/ijerryhale/slate-validation-engine/releases/download/v1.0.0-preview.1/Slate-1.0-macOS.zip).
+
+Unzip the download and open `Slate.app`. The ZIP also includes
+`paneharness.app` and `SlateUserManual.pdf`. Keep the two apps in the same
+folder when using paneharness. The sample files below are in the repo's
+[`fixtures/` folder](fixtures/README.md).
+
 ## Try the supplied sample
 
 The *Susie, the Little Blue Coupe* excerpt comes with four chapter stills,
