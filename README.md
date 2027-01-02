@@ -18,11 +18,12 @@ views to inspect the details at the current frame.
 ## Download Slate for macOS
 
 The public preview runs on macOS 26 or later on Apple Silicon and Intel Macs.
-[Download Slate 1.0 for macOS](https://github.com/ijerryhale/slate-validation-engine/releases/download/v1.0.0-preview.1/Slate-1.0-macOS.zip).
+[Download the Slate disk image from GitHub Releases](https://github.com/ijerryhale/slate-validation-engine/releases).
 
-Unzip the download and open `Slate.app`. The ZIP also includes
-`paneharness.app` and `SlateUserManual.pdf`. Keep the two apps in the same
-folder when using paneharness. The sample files below are in the repo's
+Double-click `Slate-1.0-macOS.dmg`, then open `Slate.app` or `paneharness.app`
+from the mounted image. The image also includes `SlateUserManual.pdf`.
+If you copy the apps to another folder, keep them side by side so
+paneharness can find Slate. The sample files below are in the repo's
 [`fixtures/` folder](fixtures/README.md).
 
 ## Try the supplied sample
