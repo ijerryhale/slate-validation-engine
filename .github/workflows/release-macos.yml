@@ -35,6 +35,7 @@ jobs:
             ditto "$app_path" "$release_dir/$name.app"
           done
           ditto slate-application/SlateUserManual.pdf "$release_dir/SlateUserManual.pdf"
+          git archive HEAD fixtures | tar -xf - -C "$release_dir"
           printf 'SLATE_RELEASE_DIR=%s\n' "$release_dir" >> "$GITHUB_ENV"
 
       - name: Sign both apps and create a signed disk image
